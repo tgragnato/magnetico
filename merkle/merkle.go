@@ -11,10 +11,10 @@ const BlockSize = 1 << 14 // 16KiB
 
 // Calculates the Merkle root of a list of hashes.
 func Root(hashes [][sha256.Size]byte) [sha256.Size]byte {
-	switch len(hashes) {
-	case 0:
+	if len(hashes) == 0 {
 		return sha256.Sum256(nil)
-	case 1:
+	}
+	if len(hashes) == 1 {
 		return hashes[0]
 	}
 	numHashes := uint(len(hashes))
